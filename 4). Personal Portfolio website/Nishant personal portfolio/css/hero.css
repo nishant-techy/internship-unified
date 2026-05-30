@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /*makes width and height include padding + border*/
+}
+
+body,
+html {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* scroll to top */
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: black;
+  color: #0ef;
+  font-size: 24px;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid #0ef;
+  z-index: 9999;
+}
+
+.scroll-top:hover {
+  background: black;
+  color: white;
+}
+@media (max-width: 600px) {
+  .scroll-top {
+    display: none;
+  }
+}
+
+/* Main container */
+.hero {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  gap: 10px;
+}
+/* Responsive */
+@media (max-width: 880px) {
+  .hero {
+    flex-direction: column; /*it will make text and image in column form*/
+    height: 100vh;
+  }
+}
+
+/* Left Section (Text) */
+.text-section {
+  flex: 0 0 40%; /* take 40% width of hero section */
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: justify;
+  padding: 20px;
+  position: relative;
+}
+/* Responsive */
+@media (max-width: 880px) {
+  .text-section {
+    flex: 1; /* will take full screen when reach at specific width */
+  }
+}
+
+.text-section h1 {
+  font-size: clamp(
+    2rem,
+    4vw,
+    5rem
+  ); /* it will make 2rem as minimum font-size and 4vw as default and 5rem is the maximum font-size */
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Text reveal effect with stick */
+.text-section h1 span {
+  display: inline-block;
+  opacity: 0;
+  animation: revealText 2s forwards; /* text will reveal after 2 seconds in forwards way */
+  animation-delay: 1.5s;
+}
+
+/* "Hi" section */
+.text-section h1 .small-text {
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: #b0b0b0;
+  letter-spacing: 2px;
+}
+
+/* "my name" section */
+.text-section h1 .big-text {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 10px;
+}
+
+/* Highlight */
+.highlight {
+  background: linear-gradient(90deg, #56ccf2, #2f80ed);
+  -webkit-background-clip: text; /* makes background apply to text instead of box */
+  -webkit-text-fill-color: transparent; /* hides actual text color, gradient appear */
+  font-weight: bolder;
+}
+
+/* Stick */
+.stick {
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 4px;
+  background: #fff;
+  animation: moveStick 2s linear forwards;
+  animation-delay: 1s;
+}
+
+/* Animation for text reveal */
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Animation for stick */
+@keyframes moveStick {
+  0% {
+    opacity: 1;
+    right: 100%;
+  }
+  100% {
+    right: -4px;
+    opacity: 0;
+  }
+}
+
+/* Right Section (Image) */
+.image-section {
+  flex: 1;
+  background: #000
+    url("./image/color adjust Black background standing image.jpg") no-repeat
+    center center;
+  /* background-size: cover; */
+  background-size: contain;
+}
+/* responsiveness */
+@media (max-width: 880px) {
+  .image-section {
+    flex: 3; /* take more space so image will look good in mobile view */
+    width: 100%;
+  }
+}
+
+/* horizonal line below of my image */
+.line-below-section {
+  border: 1px solid #303030;
+  width: 40vw;
+  position: absolute;
+  right: 0;
+}
+@media (max-width: 880px) {
+  .line-below-section {
+    width: 100vw;
+  }
+}

@@ -1,0 +1,413 @@
+/* the heading for every section which will look amazing */
+.the_top_heading_for_every_section_which_will_look_amazing {
+  font-size: 200px;
+  font-family: monospace;
+  /* margin-top: -194px; */
+  z-index: 99;
+  position: relative;
+}
+
+/* the heading for last section which is in the top of contact section but have to write seperate styling of it */
+#say-hi-text {
+  color: white;
+  font-family: sans-serif;
+  position: absolute;
+  top: 6px;
+  z-index: 5;
+  margin-top: -194px;
+}
+
+@media (max-width: 1024px) {
+  /* now, it is necessary to do it */
+  .the_top_heading_for_every_section_which_will_look_amazing {
+    font-size: 120px;
+  }
+  /* the last "say hi" text in the top contact section */
+  #say-hi-text {
+    font-size: 200px;
+  }
+  .line-below-text {
+    margin-top: -30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .the_top_heading_for_every_section_which_will_look_amazing {
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: static !important; /* it will make stop overlapping */
+  }
+  /* the last "say hi" text in the top contact section */
+  #say-hi-text {
+    font-size: 60px;
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .the_top_heading_for_every_section_which_will_look_amazing {
+    font-size: 40px;
+    line-height: 1.2;
+  }
+  /* the last "say hi" text in the top contact section */
+  .say-hi-text {
+    font-size: 40px;
+  }
+}
+
+/* project section and their cards */
+
+/* project related image that show what is in the project */
+.image_that_used_in_scrolling {
+  width: 80vw;
+  height: 70vh;
+  border-radius: 30px;
+  object-fit: contain; /* make full image showing */
+  object-position: center; /* make it possible center */
+  /* border: 2px solid #0ef; */
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .image_that_used_in_scrolling {
+    width: 84vw;
+    height: auto;
+    border-radius: 15px;
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .image_that_used_in_scrolling {
+    width: 75vw;
+    height: auto;
+    border-radius: 15px;
+    position: static;
+  }
+}
+
+.box_for_image {
+  z-index: 4;
+}
+.box_for_image:hover {
+  cursor: grabbing;
+  /* box-shadow: 2px 2px 20px 5px rgb(14, 85, 72); */
+}
+
+/* project inner layout from here - */
+
+/* projects-wrapper stretches and contains all of the projects inside in it
+   project-card makes each project take full screen width (100vw)
+*/
+.projects-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+.projects-wrapper {
+  display: flex;
+  height: 100%;
+  width: 800%; /* acc. to number of projects */
+  /* but I think if I use content related property */
+  width: max-content; /* div automatically incraese */
+}
+.project-card {
+  flex: 0 0 100vw; /* each card should take full screen width */
+  /* this is the way, it looks much better, but I think I should change this in real case scenerio */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  background: black;
+  border: 1px solid #ddd; /* not too much visible color*/
+}
+/* responsiveness in the last to applying it and change the left to right to vertical flow */
+
+/* project itself */
+
+/* css for button which appear on the top of those images for project */
+.the_project_image_and_the_button {
+  position: relative;
+  margin-top: 20vh;
+  width: 80vw;
+  height: 70vh;
+  border-radius: 50px;
+  margin-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .the_project_image_and_the_button {
+    margin: 0 auto 40px auto;
+    width: 90vw;
+    height: auto;
+  }
+}
+
+.show_my_projects_button {
+  width: 30vw;
+  height: fit-content;
+  color: honeydew;
+  background-color: black;
+  font-size: 30px;
+  position: absolute;
+  right: 40px;
+  border-radius: 10px;
+  font-family: "Liberty";
+  z-index: 10;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .show_my_projects_button {
+    position: static; /* make button flow naturally */
+    display: block;
+    margin: 15px auto 0 auto; /* center below image */
+    width: 70%;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .show_my_projects_button {
+    width: 90%;
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+.show_my_projects_button:hover {
+  color: chartreuse;
+}
+.the_project_image_and_the_button:hover {
+  font-weight: bold;
+  box-shadow: 2px 2px 20px 5px rgb(14, 85, 72);
+  cursor: pointer;
+}
+@media (max-width: 755px) {
+  .the_project_image_and_the_button:hover {
+    box-shadow: 0px 0px 10px 5px rgb(14, 85, 72);
+    padding: 30px;
+  }
+}
+
+/* name of the project */
+.intro_of_project_by_their_name {
+  position: absolute;
+  bottom: -28px;
+  left: 20px;
+  font-size: 45px;
+  background: black;
+  padding: 20px 20px 0px 20px;
+  border-radius: 20px;
+  margin-left: -10px;
+  display: none;
+  z-index: 8;
+  /* color: aqua; */
+}
+/* the name can be appear when i'll hover on the image */
+.the_project_image_and_the_button:hover .intro_of_project_by_their_name {
+  display: block; /* Show on hover */
+  /* Each project has a hidden title name that only show when hover */
+}
+
+.line-below-text {
+  margin-top: -50px;
+}
+
+@media (max-width: 1024px) {
+  .line-below-text {
+    margin-top: -30px;
+  }
+}
+@media (max-width: 768px) {
+  .line-below-text {
+    margin-top: -0.6rem;
+  }
+}
+
+/* Reset weird absolute positions on mobile */
+@media (max-width: 768px) {
+  #scroll_image_2,
+  #scroll_image_3,
+  #scroll_image_4,
+  #scroll_image_6,
+  #scroll_image_5,
+  #scroll_image_1,
+  #scroll_image_0 {
+    position: static !important;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .intro_of_project_by_their_name {
+    position: static !important; /* no floating anymore, going up and down for each project differently */
+    display: block;
+    margin: 15px auto 0 auto;
+    text-align: center;
+    font-size: 20px;
+    background: black;
+    padding: 10px 15px;
+    border-radius: 10px;
+  }
+}
+
+/* Mobile further refinements */
+@media (max-width: 480px) {
+  .intro_of_project_by_their_name {
+    font-size: 18px;
+  }
+}
+
+/* the last contact section */
+/* CONTACT SECTION */
+
+/* Desktop view (your original look) */
+.contact_container {
+  width: 90vw;
+  background-color: darkblue;
+  border: 5px solid saddlebrown;
+  height: 70vh;
+  border-radius: 100px 100px 0px 0px;
+  position: absolute;
+  bottom: 0;
+}
+
+.kept_me_inside_i_am_contact_details {
+  position: absolute;
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 70vh;
+}
+
+/* Icons */
+.the_icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 17px;
+  flex-wrap: nowrap;
+}
+
+.the_icons img,
+.the_icons i {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  border: 3px solid white;
+  padding: 5px;
+  background-color: white;
+}
+.the_icons i:hover {
+  background-color: white;
+  box-shadow: 1px 1px 20px 0px white;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .contact_container {
+    position: static;
+    width: 95vw;
+    height: auto;
+    border-radius: 30px;
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .kept_me_inside_i_am_contact_details {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 20px 10px;
+    text-align: center;
+    gap: 20px; /* space between elements */
+  }
+
+  .kept_me_inside_i_am_contact_details span {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .the_icons {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .the_icons img,
+  .the_icons i {
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kept_me_inside_i_am_contact_details span {
+    font-size: 16px;
+  }
+
+  .the_icons img,
+  .the_icons i {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* responsiveness of the project section */
+@media (max-width: 1200px) {
+  .projects-wrapper {
+    display: block; /* stack vertically */
+    width: 100%;
+    height: auto;
+  }
+
+  .project-card {
+    width: 100%;
+    flex: none;
+    margin-bottom: 40px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    /* height: 100vh; */ /* this should be automatic adjust and no need to forcelly apply that for this screen size */
+  }
+
+  /* the last section of contact me should look different than all others */
+  .project-card:nth-of-type(8) {
+    margin-bottom: 0px;
+    border: none;
+    height: auto;
+  }
+
+  .projects-section {
+    height: auto; /* allow vertical scroll in movile view */
+    overflow: visible;
+  }
+  .contact_container {
+    position: relative;
+  }
+  .kept_me_inside_i_am_contact_details {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 400px) {
+  body,
+  html {
+    scroll-behavior: auto;
+  }
+  .project-card:nth-of-type(8) {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+  }
+  #project {
+    margin-top: 20vh;
+  }
+}

@@ -1,0 +1,257 @@
+/* Fourth page (about section) css */
+/* the section which have about me and the scroller start from here */
+#about {
+  width: 100vw;
+  height: 270vh;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  #about {
+    height: min-content; /* auto-adjusts to content */
+    margin-bottom: 5vh;
+  }
+}
+
+/* information about me */
+.content_about_me {
+  width: 100vw;
+  height: 270vh;
+  color: white;
+  padding: 0px 13px;
+  display: flex;
+  flex-direction: row;
+}
+
+/* my name and the info about me their scrolling and the way they look all the info in it */
+.flex_box_for_my_intro {
+  margin-left: -10px;
+  width: 14vw;
+  height: 225vh;
+  position: relative;
+  z-index: 9;
+  background-color: #1b2431;
+}
+
+/* css of my name that glow */
+@font-face {
+  font-family: "Liberty";
+  src: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/907368/liberty.otf");
+}
+.text {
+  position: sticky;
+  margin-top: -110px;
+  font-family: "Liberty";
+  font-weight: 100;
+  font-size: 7rem;
+  letter-spacing: -0.22em;
+  display: flex; /* Added display flex for flex-flow to work */
+  top: 10vh;
+  right: 100px;
+  margin-left: 15px;
+  flex-flow: row;
+}
+
+.letter {
+  color: #d9fdff;
+  text-shadow: 0 0 2rem #00f0ff; /*Each letter glows with neon cyan*/
+  display: inline-block;
+}
+
+.letter.letter-2 {
+  transform: translate(-0.2rem, 1rem) rotate(10deg);
+  animation: flicker 2s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  5% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  5.5% {
+    opacity: 0;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  6.5% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  7% {
+    opacity: 0;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  8% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(13deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-0.2rem, 1rem) rotate(10deg);
+  }
+}
+
+/* second div where text about me */
+.flex_box_for_second_box {
+  width: 80vw;
+  height: 300vh;
+  padding-left: 100px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: justify;
+}
+
+/* step container */
+.step {
+  margin: 16vh 0; /* Vertically spaced */
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+/* glowing circle at milestones */
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0ef;
+  box-shadow: 0 0 20px #0ef, 0 0 3px #d8008f, 0 0 1px red;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* glowing text box */
+.glow-box {
+  max-width: 40vw;
+  padding: 20px;
+  border: 2px solid #0ef;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.5s ease;
+}
+@media (max-width: 880px) {
+  .glow-box {
+    max-width: 100vw;
+  }
+}
+
+/* when active */
+.step.active .circle {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.step.active .glow-box {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 0 10px #0ef;
+}
+
+.step-right {
+  justify-content: flex-start;
+  margin-left: 100px;
+}
+.step-left {
+  justify-content: flex-end;
+  margin-right: 100px;
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+  .circle {
+    display: none;
+  }
+  .flex_box_for_my_intro {
+    width: 20vw; /* sidebar a bit wider */
+  }
+  .glow-box {
+    max-width: 60vw;
+    font-size: 16px;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .circle {
+    display: none;
+  }
+  .content_about_me {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+  }
+
+  /* Sidebar "ABOUT" text */
+  .flex_box_for_my_intro {
+    width: 100%;
+    height: auto;
+    background: none; /* remove background for mobile view, so, it can take full view */
+    margin: 0;
+    text-align: center;
+  }
+
+  .text {
+    position: static; /* not stick at the left side */
+    font-size: 3rem;
+    letter-spacing: 0.2rem;
+    margin: 20px 0;
+    justify-content: left;
+    font-family: sans-serif;
+    font-size: 5rem;
+  }
+
+  /* full-width of my about text */
+  .flex_box_for_second_box {
+    width: 100%;
+    height: auto;
+    padding: 0 10px;
+  }
+
+  .step {
+    flex-direction: column; /* circle and rectangle about my text */
+    align-items: flex-start;
+    margin: 60px 0;
+    gap: 10px;
+  }
+
+  .step-left,
+  .step-right {
+    justify-content: flex-start;
+    margin: 0; /* remove large margins */
+  }
+
+  .circle {
+    width: 15px;
+    height: 15px;
+  }
+
+  .glow-box {
+    max-width: 100%;
+    font-size: 15px;
+    padding: 15px;
+    margin: 30px 0;
+  }
+
+  .step.active .glow-box {
+    box-shadow: 0 0 6px #0ef;
+  }
+}

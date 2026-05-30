@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Authentication Screen -->
+    <div id="auth-screen">
+      <h2>Join Chat</h2>
+      <input type="text" id="username-input" placeholder="Enter username" />
+      <input type="text" id="room-input" placeholder="Enter room name" />
+      <button id="join-btn">Join Chat</button>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chat-screen" class="hidden">
+      <div class="chat-header">
+        <h3 id="room-name">Room: General</h3>
+        <span id="user-count">Users: 1</span>
+      </div>
+
+      <div id="messages-container"></div>
+
+      <div class="message-input">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Type your message..."
+        />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+
+    <!-- not working anymore because it is not host on localhost, so, have to use the cdn socket to work normally -->
+    <!-- <script src="/socket.io/socket.io.js"></script> -->
+
+    <!-- Load Socket.IO client from CDN -->
+    <script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

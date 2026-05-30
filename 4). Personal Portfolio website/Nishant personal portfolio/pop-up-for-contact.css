@@ -1,0 +1,105 @@
+/* Popup Overlay */
+.popup-overlay {
+  display: none; /* hidden in starting */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup Content */
+.popup-content {
+  background: white;
+  color: black;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.popup-content h2 {
+  font-size: 1em;
+}
+
+/* Close Button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Form Styling */
+#contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#contactForm label {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 5px;
+}
+
+#contactForm button {
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background: darkblue;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#contactForm button:hover {
+  background: navy;
+}
+
+/* tool-tip to show "what a part will do" in good way */
+a[data-tooltip] {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Tooltip text (hidden by default) */
+a[data-tooltip]::after {
+  content: attr(
+    data-tooltip
+  ); /* the content should be data-tooltip attribute */
+  position: absolute;
+  bottom: -35px; /* position below the icon */
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  color: white;
+  font-size: 14px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Show tooltip on hover */
+a[data-tooltip]:hover::after {
+  /* this is little advanced but another way to do the same */
+  opacity: 1;
+}

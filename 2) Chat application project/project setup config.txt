@@ -1,0 +1,367 @@
+1) Create Firebase project + enable Blaze billing (GUI steps)
+Do these in your browser (I’ll describe exactly what to click):
+
+Open Firebase Console: console.firebase.google.com.
+
+Click "Add project" (or open an existing project).
+
+Enter a project name, click Continue.
+
+You can skip enabling Google Analytics if you want. Finish creating the project.
+
+After project created → in the Firebase console, click the gear icon → Project settings.
+
+To enable Blaze (pay-as-you-go): go to Billing (you may be redirected to Google Cloud Console → Billing).
+
+Link a billing account and add a payment method. This is required for Cloud Run.
+
+After billing is linked, come back to Firebase console.
+
+✅ Once billing is active, you can use Cloud Run, Cloud Build, etc.
+
+2) Install tools on Windows 10 (Node.js, Firebase CLI, Google Cloud SDK, optional Docker)
+A — Install Node.js (LTS)
+Download Node.js LTS from nodejs.org and run the Windows installer.
+
+After install, open PowerShell and confirm:
+
+node -v
+npm -v
+B — Install Firebase CLI (global)
+Open PowerShell (normal user is fine) and run:
+
+npm install -g firebase-tools
+Confirm:
+
+firebase --version
+C — Install Google Cloud SDK (gcloud)
+Two choices:
+
+Option 1 — Recommended (installer):
+
+Download and run the Cloud SDK installer for Windows from Google (follow prompts).
+
+After install, open a new PowerShell and run:
+
+gcloud --version
+Option 2 — (if you use Chocolatey):
+
+choco install googlecloudsdk -y
+After install run:
+
+gcloud init
+This will open a browser, let you pick your Google account and project (or create one).
+
+D — (Optional) Install Docker Desktop (if you want to build images locally)
+Download Docker Desktop and run installer (Windows requires WSL2 enabled). If you don’t want Docker locally, Cloud Run can build from source for you.
+
+3) Log in & set default project (PowerShell)
+Run these (they open a browser and ask you to sign in):
+
+# Firebase login
+firebase login
+
+# Google auth
+gcloud auth login
+
+# If you already created your Firebase project, set it here:
+gcloud config set project YOUR_PROJECT_ID
+# Replace YOUR_PROJECT_ID with the Project ID shown in Firebase console (not the friendly name).
+If you didn’t create the Firebase project in the console earlier, do that now and then run the gcloud config set project ... command.
+
+4) Enable required Google Cloud APIs
+Run these in PowerShell (replace project if needed — they act on the current configured project):
+
+gcloud services enable run.googleapis.com
+gcloud services enable cloudbuild.googleapis.com
+gcloud services enable artifactregistry.googleapis.com
+(Cloud Run uses Cloud Build / Artifact Registry during deployments.)
+
+5) Create local project folder & files (skeleton)
+Open PowerShell and run (change path if you like):
+
+# create workspace
+cd $HOME
+mkdir chat-app
+cd chat-app
+
+# create public folder for frontend
+mkdir public
+Below are the exact minimal files you can copy-paste into that folder. Create them using your editor (VS Code is great on Windows).
+
+package.json (backend)
+Create package.json in chat-app/:
+
+{
+  "name": "chat-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.1"
+  }
+}
+(If versions change later, npm install will pick compatible versions.)
+
+server.js (backend) — Cloud Run friendly
+Create server.js in chat-app/ (this is your existing code with two important changes: listen on process.env.PORT and bind to 0.0.0.0):
+
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+const path = require('path');
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  // You can allow CORS from your hosting origin here if needed
+  cors: {
+    origin: "*", // replace "*" with your firebase hosting origin later for security
+    methods: ["GET", "POST"]
+  }
+});
+
+// Serve any static frontend from /public (optional)
+app.use(express.static(path.join(__dirname, 'public')));
+
+const users = {};
+const rooms = {};
+
+io.on('connection', (socket) => {
+  console.log('New user connected:', socket.id);
+
+  socket.on('join-room', (data) => {
+    const { username, room } = data;
+    users[socket.id] = { username, room };
+    socket.join(room);
+
+    if (!rooms[room]) rooms[room] = { users: [] };
+    rooms[room].users.push(username);
+
+    socket.to(room).emit('user-joined', {
+      username,
+      message: `${username} joined the room`,
+      timestamp: new Date().toLocaleTimeString(),
+      userCount: rooms[room].users.length
+    });
+
+    socket.emit('room-info', {
+      roomName: room,
+      users: rooms[room].users,
+      userCount: rooms[room].users.length
+    });
+  });
+
+  socket.on('send-message', (data) => {
+    const user = users[socket.id];
+    if (user) {
+      io.to(user.room).emit('new-message', {
+        username: user.username,
+        message: data.message,
+        timestamp: new Date().toLocaleTimeString()
+      });
+    }
+  });
+
+  socket.on('disconnect', () => {
+    const user = users[socket.id];
+    if (user) {
+      const room = rooms[user.room];
+      if (room) {
+        room.users = room.users.filter(u => u !== user.username);
+        socket.to(user.room).emit('user-left', {
+          username: user.username,
+          message: `${user.username} left the room`,
+          timestamp: new Date().toLocaleTimeString(),
+          userCount: room.users.length
+        });
+      }
+      delete users[socket.id];
+    }
+  });
+});
+
+// IMPORTANT: use environment PORT and bind to 0.0.0.0
+const PORT = process.env.PORT || 8080;
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on port ${PORT}`);
+});
+Dockerfile (optional, helpful)
+Create Dockerfile in chat-app/:
+
+FROM node:18-alpine
+
+WORKDIR /usr/src/app
+COPY package*.json ./
+RUN npm ci --production
+
+COPY . .
+
+ENV PORT=8080
+EXPOSE 8080
+
+CMD ["node", "server.js"]
+You can skip creating the Dockerfile if you want Google Cloud Build to build from source with --source ..
+
+Frontend skeleton (optional now, deploy later)
+Add a simple public/index.html and public/script.js as placeholders (you already have full frontend later). Create public/index.html:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat App</title>
+</head>
+<body>
+  <h2>Chat frontend placeholder</h2>
+  <p>Replace with your real frontend later. When backend is deployed, update script.js socket URL.</p>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+Create public/script.js:
+
+// Replace CLOUD_RUN_URL below with your Cloud Run URL after deploy
+const CLOUD_RUN_URL = "REPLACE_WITH_CLOUD_RUN_URL";
+const socket = io(CLOUD_RUN_URL, { transports: ['websocket'] });
+
+socket.on('connect', () => {
+  console.log('connected to backend', socket.id);
+});
+6) Install dependencies & test locally
+In PowerShell (inside chat-app):
+
+npm install
+# start server
+node server.js
+Open a browser and check http://localhost:8080 — you should see the placeholder page (if you used app.use(express.static(...))). Check the PowerShell console for "Server running on port 8080".
+
+If you want to test socket.io from another terminal, use the client snippet in the browser console.
+
+7) Initialize Firebase Hosting (local)
+Run:
+
+firebase init hosting
+Respond to prompts:
+
+Select your Firebase project when asked.
+
+Set public as the public directory (default).
+
+Configure as SPA? choose No unless you have client-side routes.
+
+Say No to overwriting index.html if you already created it (or allow it if it's the placeholder).
+
+This creates firebase.json and .firebaserc locally.
+
+8) Deploy backend to Cloud Run
+You have two simple options.
+
+Option A — Deploy from source (recommended if you don't want to manage Docker locally)
+From chat-app:
+
+gcloud run deploy chat-backend `
+  --source . `
+  --region asia-south1 `
+  --platform managed `
+  --allow-unauthenticated
+The backtick ` is a PowerShell line-continuation character. You can also run it as one long line without backticks.
+
+This will: build your app with Cloud Build, push container to Google, and deploy to Cloud Run. At the end it prints the service URL (like https://...run.app).
+
+Option B — Build & push with Docker (if you prefer)
+(Requires Docker logged into gcloud registry)
+
+$PROJECT_ID = gcloud config get-value project
+docker build -t gcr.io/$PROJECT_ID/chat-backend:latest .
+docker push gcr.io/$PROJECT_ID/chat-backend:latest
+
+gcloud run deploy chat-backend `
+  --image gcr.io/$PROJECT_ID/chat-backend:latest `
+  --region asia-south1 `
+  --platform managed `
+  --allow-unauthenticated
+9) Get the Cloud Run URL (copy it)
+After deploy you saw the service URL. If you missed it, run:
+
+gcloud run services describe chat-backend --region asia-south1 --platform managed --format="value(status.url)"
+The command prints a URL like https://chat-backend-xxxxxxxxx-uc.a.run.app. Copy this URL.
+
+10) Update frontend to use Cloud Run URL
+Open public/script.js and replace REPLACE_WITH_CLOUD_RUN_URL with the Cloud Run URL string, e.g.:
+
+const CLOUD_RUN_URL = "https://chat-backend-xxxxxxxxx-uc.a.run.app";
+const socket = io(CLOUD_RUN_URL, { transports: ['websocket'] });
+Using transports: ['websocket'] helps socket.io prefer raw websocket upgrades (can help with some proxy issues).
+
+11) Deploy frontend to Firebase Hosting
+From chat-app run:
+
+firebase deploy --only hosting
+At the end you’ll get your Firebase Hosting URL (e.g. https://PROJECT_ID.web.app). Open that site in your browser — it should load your frontend which connects to the Cloud Run backend.
+
+12) Add Billing Budget Alerts (so you don’t get surprised)
+Open Google Cloud Console → Billing → Budgets & alerts.
+
+Create a budget (e.g., $5/month or $10/month). Set email notifications at 50%, 80%, 100%.
+This helps you avoid unexpected bills.
+
+13) Useful commands & troubleshooting
+Set default project:
+
+gcloud config set project YOUR_PROJECT_ID
+Confirm APIs enabled:
+
+gcloud services list --enabled
+If gcloud run deploy fails:
+
+Ensure Billing is enabled for the project.
+
+Ensure the three APIs (run, cloudbuild, artifactregistry) are enabled.
+
+Check IAM permissions — your account needs owner/editor or Cloud Run Admin.
+
+If socket.io client fails to connect:
+
+Make sure CLOUD_RUN_URL is correct and your Cloud Run service is allow-unauthenticated.
+
+In client use: io("https://your-url", { transports: ['websocket'] }).
+
+If you get CORS errors, configure the Socket.io server cors options to allow your hosting origin instead of *.
+
+If you want env vars on Cloud Run:
+
+gcloud run services update chat-backend --region asia-south1 --set-env-vars SOME_KEY=some_value
+14) What we did vs what Railway/Heroku would give you
+Everything runs on Google Cloud under your Firebase project. No external provider needed.
+
+Firebase Hosting serves the frontend, Cloud Run runs the Node.js WebSocket server.
+
+Cloud Run is pay-as-you-go (Blaze). For small hobby usage you’ll likely pay very little. Add budget alerts to be safe.
+
+Summary checklist (copy/paste)
+# 1. Install tools: Node, firebase-tools, Google Cloud SDK
+npm install -g firebase-tools
+# 2. Login
+firebase login
+gcloud auth login
+gcloud init
+# 3. Enable APIs
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+# 4. Prepare project folder & files (server.js, package.json, public/)
+# 5. Install deps & test
+npm install
+node server.js
+# 6. Initialize hosting
+firebase init hosting
+# 7. Deploy backend (source)
+gcloud run deploy chat-backend --source . --region asia-south1 --platform managed --allow-unauthenticated
+# 8. Get backend URL
+gcloud run services describe chat-backend --region asia-south1 --platform managed --format="value(status.url)"
+# 9. Update public/script.js with backend URL
+# 10. Deploy frontend
+firebase deploy --only hosting

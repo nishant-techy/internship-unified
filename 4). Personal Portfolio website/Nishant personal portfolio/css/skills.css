@@ -1,0 +1,274 @@
+.section {
+  margin-bottom: 15vh;
+}
+.container.narrow-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+.box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 5px 0 rgba(233, 240, 243, 0.5), 0 0 0 1px #e6ecf8;
+  padding: 1.25rem;
+  color: #141c3a;
+}
+
+.columns.make_content_center {
+  justify-content: center;
+}
+
+@media screen and (min-width: 769px) {
+  .columns {
+    display: flex;
+  }
+}
+
+.section.skills .box .content .columns .column {
+  flex: 1; /* when parent element have flex property, then this will equally divide the width to all of the childrens */
+  padding: 50px 30px;
+  border-bottom: 1px solid #e6ecf8;
+  border-right: 0;
+}
+
+@media screen and (min-width: 769px) {
+  .section.skills .box .content .columns .column {
+    border-right: 1px solid #e6ecf8;
+    padding: 60px 35px;
+  }
+}
+
+.fa-stack {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em;
+  width: 2.5em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.content h1.is-spaced {
+  margin-top: 1em;
+}
+
+.content p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.content ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+.section.skills {
+  padding-bottom: 1rem;
+  padding: 5rem 1.5rem;
+}
+
+.container.narrow-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+.box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 5px 5px 0 rgba(233, 240, 243, 0.5), 0 0 0 1px #e6ecf8;
+  padding: 1.25rem;
+  color: #141c3a;
+}
+
+.columns.make_content_center {
+  justify-content: center;
+}
+
+@media screen and (min-width: 769px) {
+  .columns {
+    display: flex;
+  }
+}
+
+.section.skills .box .content .columns .column {
+  padding: 50px 30px;
+  border-bottom: 1px solid #e6ecf8;
+  border-right: 0;
+}
+
+@media screen and (min-width: 769px) {
+  .section.skills .box .content .columns .column {
+    border-right: 1px solid #e6ecf8;
+    padding: 60px 35px;
+  }
+}
+
+.fa-stack {
+  display: inline-block;
+  vertical-align: middle;
+  height: 2em;
+  width: 2.5em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.content h1.is-spaced {
+  margin-top: 1em;
+}
+
+.content p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.content ul {
+  list-style: circle;
+  margin-left: 0;
+  padding-left: 0;
+}
+#education_section_favicon_1,
+#education_section_favicon_2,
+#education_section_favicon_3 {
+  border: 3px solid black;
+  padding: 5px;
+  background-color: lightgreen;
+}
+.title {
+  font-family: monospace;
+  font-weight: 800;
+  color: #141c3a;
+  font-size: 25px;
+}
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.color_for_heading {
+  color: #6e07f3;
+  font-size: 18px;
+  font-weight: 300;
+  font-family: "eurostile", sans-serif;
+}
+.box {
+  /* Apply the box shadow to create depth */
+  box-shadow: 5px 5px 3px rgba(192, 192, 192, 0.8),
+    -5px -5px 10px rgba(255, 255, 255, 0.5); /* Adds a soft inner glow for 3D pop */
+
+  /* Use drop-shadow for additional styling */
+  filter: drop-shadow(5px 5px 0px rgba(192, 192, 192, 0.5));
+
+  /* Optional border and border-radius to make it smooth */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+
+  /* Smooth transitions for hover effects */
+  transition: all 0.3s ease;
+}
+
+.box:hover {
+  /* Change background and font colors on hover */
+
+  box-shadow: 8px 8px 5px rgba(192, 192, 192, 0.8),
+    -8px -8px 15px rgba(255, 255, 255, 0.5);
+
+  /* Glowing text effect */
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 5px rgba(255, 255, 255, 0.6), 0 0 0px rgba(0, 150, 255, 1),
+    0 0 4px rgba(0, 150, 255, 0.8);
+
+  /* animation: coolAnimation 1s forwards;  */
+}
+/* 
+@keyframes coolAnimation {
+  0% {
+    background-color: #fff;
+    transform: translateY(0) scale(1) rotate(0.1deg);
+  }
+  25% {
+    transform: translateY(0) scale(1) rotate(0.11deg);
+  }
+  50% {
+    transform: translateY(0) scale(1.005) rotate(0.15deg);
+  }
+  75% {
+    transform: translateY(0) scale(1) rotate(0.11deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0.1deg);
+  }
+} */
+
+/* <!-- the music player --> */
+#audio-player {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 9999;
+}
+#play-pause {
+  padding: 10px;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+/* small image favicon */
+.small_img_favicon {
+  width: 50px;
+  height: 50px;
+  border-radius: 33%;
+  border: 3px solid white;
+  padding: 5px;
+  background-color: white;
+}
+.small_img_favicon:hover {
+  background-color: white;
+  box-shadow: 1px 1px 20px 0px white;
+  transform: scale(1.05);
+}
+
+/* resume button after all the three coloumns  */
+#center {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-wrap: nowrap;
+  flex-direction: column;
+}
+#resume {
+  background: #058c95;
+  font-weight: bold;
+  color: white;
+  font-family: "Liberty";
+  font-size: 40px;
+  text-align: center;
+  border-radius: 10px;
+  padding: 0 45px;
+  cursor: pointer;
+}
+#resume:hover {
+  background-color: white;
+  color: #058c95;
+}
